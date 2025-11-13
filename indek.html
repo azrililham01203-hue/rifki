@@ -1,0 +1,332 @@
+<!doctype html>
+
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Portofolio — Rifki Hadi Saputra</title>
+  <meta name="description" content="Portofolio pribadi Rifki Hadi Saputra — Web developer & IT enthusiast" />
+  <style>
+    :root{
+      --bg:#0f1724; /* deep navy */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --accent:#7c3aed; /* purple */
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --text:#e6eef8;
+      --success:#10b981;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;padding:0;font-family: Inter, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1000px 600px at 10% 10%, rgba(124,58,237,0.12), transparent),
+                  radial-gradient(800px 400px at 90% 90%, rgba(16,185,129,0.06), transparent),
+                  var(--bg);
+      color:var(--text); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;
+      line-height:1.4;padding-bottom:64px;
+    }
+    .container{max-width:1100px;margin:48px auto;padding:24px}/* Header */
+header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;gap:14px;align-items:center}
+.avatar{width:64px;height:64px;border-radius:14px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:grid;place-items:center;font-weight:700;color:#fff;box-shadow:0 6px 20px rgba(2,6,23,0.6)}
+.brand h1{margin:0;font-size:18px}
+.brand p{margin:0;font-size:13px;color:var(--muted)}
+
+nav{display:flex;gap:8px;align-items:center}
+.btn{background:var(--glass);border:1px solid rgba(255,255,255,0.04);padding:10px 14px;border-radius:10px;color:var(--text);cursor:pointer;font-weight:600}
+.btn.ghost{background:transparent;border:1px dashed rgba(255,255,255,0.04)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 360px;gap:28px;margin-top:28px;align-items:center}
+.card{background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:22px;border-radius:16px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 6px 30px rgba(2,6,23,0.6)}
+.intro h2{margin:0;font-size:26px}
+.intro .role{color:var(--accent);font-weight:700}
+.intro p{color:var(--muted);margin-top:10px}
+.links{display:flex;gap:10px;margin-top:16px}
+.pill{padding:8px 12px;border-radius:999px;background:var(--glass-2);font-weight:600;border:1px solid rgba(255,255,255,0.02)}
+
+/* Quick stats */
+.stats{display:flex;gap:12px;margin-top:16px}
+.stat{flex:1;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02);text-align:center}
+.stat b{display:block;font-size:18px}
+.stat small{color:var(--muted)}
+
+/* Projects */
+.section{margin-top:26px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.project{padding:16px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);cursor:pointer;border:1px solid rgba(255,255,255,0.02);transition:transform .18s ease, box-shadow .18s ease}
+.project:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(2,6,23,0.6)}
+.project h3{margin:0 0 6px 0}
+.project p{margin:0;color:var(--muted);font-size:13px}
+
+/* Skills */
+.skills{display:flex;flex-wrap:wrap;gap:10px}
+.skill{padding:8px 10px;border-radius:8px;background:var(--glass);font-weight:600}
+
+/* Contact */
+form{display:grid;gap:10px}
+input, textarea{background:transparent;border:1px solid rgba(255,255,255,0.06);padding:12px;border-radius:10px;color:var(--text);outline:none}
+textarea{min-height:120px}
+.row{display:flex;gap:10px}
+.row > *{flex:1}
+
+footer{margin-top:28px;text-align:center;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;}
+  .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:600px){
+  .grid{grid-template-columns:1fr}
+  header{flex-direction:column;align-items:flex-start}
+  .avatar{width:56px;height:56px}
+}
+
+/* small utilities */
+.hidden{display:none}
+.center{display:grid;place-items:center}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(2,6,23,0.6);display:none;align-items:center;justify-content:center;padding:20px}
+.modal{max-width:820px;background:linear-gradient(180deg,var(--card), rgba(255,255,255,0.02));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
+
+/* subtle underline animation */
+.underline{position:relative}
+.underline:after{content:'';position:absolute;left:0;bottom:-6px;height:3px;width:0;background:linear-gradient(90deg,var(--accent),#06b6d4);border-radius:3px;transition:width .28s}
+.underline:hover:after{width:70%}
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="avatar">RH</div>
+        <div>
+          <h1>Rifki Hadi Saputra</h1>
+          <p>XIITKJ · Web Developer & IT Enthusiast</p>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" id="downloadBtn">Unduh CV</button>
+        <button class="btn ghost" id="themeToggle">Mode Terang</button>
+      </nav>
+    </header><div class="hero">
+  <div class="card intro">
+    <h2>Halo, saya <span class="role">Rifki</span></h2>
+    <p id="typewriter">Saya membangun website yang cepat, rapi, dan mudah digunakan.</p>
+
+    <div class="links">
+      <div class="pill">Web Developer</div>
+      <div class="pill">MikroTik • Jaringan</div>
+      <div class="pill">UI / UX</div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>12+</b><small>Proyek</small></div>
+      <div class="stat"><b>2</b><small>Penghargaan</small></div>
+      <div class="stat"><b>3</b><small>Tahun belajar</small></div>
+    </div>
+
+    <div style="margin-top:18px;display:flex;gap:10px">
+      <a class="btn" href="#projects">Lihat Proyek</a>
+      <a class="btn ghost" href="#contact">Hubungi</a>
+    </div>
+  </div>
+
+  <aside>
+    <div class="card center" style="width:320px">
+      <div style="text-align:center">
+        <h3 style="margin:0">Kontak singkat</h3>
+        <p style="color:var(--muted);margin-top:6px">Sukabumi, Indonesia · 17 tahun</p>
+      </div>
+
+      <div style="margin-top:14px;text-align:left;width:100%">
+        <p style="margin:6px 0"><strong>Email</strong><br><span style="color:var(--muted)">rifki@example.com</span></p>
+        <p style="margin:6px 0"><strong>GitHub</strong><br><a href="#" style="color:var(--accent);text-decoration:none">github.com/rifki</a></p>
+        <p style="margin:6px 0"><strong>Telepon</strong><br><span style="color:var(--muted)">+62 812 3456 7890</span></p>
+      </div>
+
+      <div style="margin-top:10px;display:flex;gap:8px">
+        <button class="btn" id="cvBtn">Lihat CV</button>
+        <button class="btn ghost" id="downloadProject" title="Download contoh proyek (JSON)">Download JSON</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<section id="projects" class="section">
+  <h2 class="underline">Proyek Unggulan</h2>
+  <div class="grid" style="margin-top:12px">
+    <article class="project" data-title="Website Portofolio" data-desc="Website portofolio statis dengan HTML/CSS/JS—responsive dan performa dioptimalkan." data-tags="html,css,javascript">
+      <h3>Website Portofolio</h3>
+      <p>Landing page portfolio dengan animasi halus dan tata letak modern.</p>
+    </article>
+
+    <article class="project" data-title="Sistem Informasi Sekolah" data-desc="Sederhana: CRUD siswa dan nilai. Dibangun menggunakan PHP & MySQL." data-tags="php,mysql">
+      <h3>Sistem Informasi Sekolah</h3>
+      <p>Manajemen data siswa dan nilai—fitur export/import CSV.</p>
+    </article>
+
+    <article class="project" data-title="Network Setup (MikroTik)" data-desc="Rancangan jaringan untuk lab sekolah: VLAN, NAT, hotspot, dan QoS." data-tags="mikrotik,network">
+      <h3>Setup Jaringan (MikroTik)</h3>
+      <p>Desain dan konfigurasi jaringan sekolah, dokumentasi langkah demi langkah.</p>
+    </article>
+
+  </div>
+</section>
+
+<section class="section">
+  <h2 class="underline">Keahlian</h2>
+  <div style="margin-top:12px" class="skills">
+    <span class="skill">HTML</span>
+    <span class="skill">CSS</span>
+    <span class="skill">JavaScript</span>
+    <span class="skill">MikroTik</span>
+    <span class="skill">Git & GitHub</span>
+    <span class="skill">Responsive Design</span>
+  </div>
+</section>
+
+<section id="contact" class="section">
+  <h2 class="underline">Hubungi Saya</h2>
+  <div style="display:grid;grid-template-columns:1fr 360px;gap:16px;margin-top:12px">
+    <div class="card">
+      <form id="contactForm">
+        <div class="row">
+          <input type="text" name="name" placeholder="Nama" required />
+          <input type="email" name="email" placeholder="Email" required />
+        </div>
+        <input type="text" name="subject" placeholder="Subjek" />
+        <textarea name="message" placeholder="Pesan" required></textarea>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn" type="submit">Kirim Pesan</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="card" style="height:100%">
+      <h3 style="margin-top:0">Info Tambahan</h3>
+      <p style="color:var(--muted)">Silakan isi form di samping — demo ini tidak mengirim email, melainkan menunjukkan notifikasi interaktif saat dikirim.</p>
+      <div style="margin-top:10px">
+        <p style="margin:0"><strong>Waktu respons</strong></p>
+        <p style="color:var(--muted);margin-top:6px">Biasanya 1-3 hari kerja</p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<footer>
+  Dibuat oleh <strong>Rifki Hadi Saputra</strong> · © <span id="year"></span>
+</footer>
+
+  </div>  <!-- Modal -->  <div id="modalBackdrop" class="modal-backdrop">
+    <div class="modal">
+      <h3 id="modalTitle"></h3>
+      <p id="modalDesc" style="color:var(--muted)"></p>
+      <p style="margin-top:10px"><strong>Tag:</strong> <span id="modalTags" style="color:var(--muted)"></span></p>
+      <div style="display:flex;justify-content:flex-end;margin-top:12px">
+        <button class="btn" id="closeModal">Tutup</button>
+      </div>
+    </div>
+  </div>  <script>
+    // kecil: tanggal
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Typewriter effect sederhana
+    (function(){
+      const el = document.getElementById('typewriter');
+      const phrases = ['Saya membangun website yang cepat, rapi, dan mudah digunakan.','Front-end, jaringan, dan solusi sederhana.','Selalu belajar, selalu membuat.'];
+      let i=0, j=0, dir=1, wait=1200;
+      function step(){
+        const str = phrases[i];
+        el.textContent = str.slice(0,j);
+        if(dir===1) j++; else j--;
+        if(j>str.length){ dir=-1; setTimeout(step,700); return; }
+        if(j<0){ dir=1; i=(i+1)%phrases.length; j=0; }
+        setTimeout(step,60);
+      }
+      step();
+    })();
+
+    // Modal proyek
+    document.querySelectorAll('.project').forEach(card => {
+      card.addEventListener('click', ()=>{
+        const title = card.dataset.title;
+        const desc = card.dataset.desc;
+        const tags = card.dataset.tags;
+        document.getElementById('modalTitle').textContent = title;
+        document.getElementById('modalDesc').textContent = desc;
+        document.getElementById('modalTags').textContent = tags;
+        document.getElementById('modalBackdrop').style.display = 'flex';
+      });
+    });
+    document.getElementById('closeModal').addEventListener('click', ()=>{
+      document.getElementById('modalBackdrop').style.display = 'none';
+    });
+
+    // Theme toggle (light/dark) — very small
+    const themeBtn = document.getElementById('themeToggle');
+    let light = false;
+    themeBtn.addEventListener('click', ()=>{
+      light = !light;
+      if(light){
+        document.documentElement.style.setProperty('--bg','#f6f8fb');
+        document.documentElement.style.setProperty('--card','#ffffff');
+        document.documentElement.style.setProperty('--text','#06121a');
+        document.documentElement.style.setProperty('--muted','#475569');
+        document.documentElement.style.setProperty('--glass','rgba(2,6,23,0.03)');
+        themeBtn.textContent = 'Mode Gelap';
+      } else {
+        document.documentElement.style.setProperty('--bg','#0f1724');
+        document.documentElement.style.setProperty('--card','#0b1220');
+        document.documentElement.style.setProperty('--text','#e6eef8');
+        document.documentElement.style.setProperty('--muted','#94a3b8');
+        document.documentElement.style.setProperty('--glass','rgba(255,255,255,0.04)');
+        themeBtn.textContent = 'Mode Terang';
+      }
+    });
+
+    // Contact form (demo)
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = this.name.value.trim();
+      if(!name) return alert('Isi nama terlebih dahulu');
+      // Simulasi kirim
+      const save = {
+        name: this.name.value,
+        email: this.email.value,
+        subject: this.subject.value,
+        message: this.message.value,
+        date: new Date().toISOString()
+      };
+      console.log('Contact demo:', save);
+      alert('Pesan berhasil dikirim (demo). Terima kasih, ' + name + '!');
+      this.reset();
+    });
+
+    // CV / download simulasi (membuat file teks sederhana)
+    function downloadFile(filename, content){
+      const blob = new Blob([content], {type:'text/plain'});
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+    }
+    document.getElementById('downloadBtn').addEventListener('click', ()=>{
+      const cv = `Rifki Hadi Saputra\nWeb Developer & IT Enthusiast\n\nKeahlian:\n- HTML, CSS, JavaScript\n- MikroTik & Jaringan\n- Git\n\nKontak: rifki@example.com`;
+      downloadFile('CV-Rifki-Hadi-Saputra.txt', cv);
+    });
+    document.getElementById('cvBtn').addEventListener('click', ()=>{
+      alert('CV (demo) — Anda dapat men-download CV asli melalui tombol "Unduh CV".');
+    });
+
+    // Download sample JSON proyek
+    document.getElementById('downloadProject').addEventListener('click', ()=>{
+      const sample = [{"title":"Website Portofolio","tags":["html","css","javascript"],"year":2025},{"title":"Sistem Informasi Sekolah","tags":["php","mysql"],"year":2024}];
+      downloadFile('projects-sample.json', JSON.stringify(sample, null, 2));
+    });
+
+  </script></body>
+</html>
